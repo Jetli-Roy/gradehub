@@ -29,8 +29,9 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// UI-only phase: set GRADEHUB_UI_ONLY=false in .env to require login on every page.
-Route::middleware(config('gradehub.ui_only') ? [] : ['auth'])->group(function () {
+// All GradeHub application pages require an authenticated session.
+// PreventBackHistory also stops browsers from restoring private pages after logout.
+Route::middleware(['auth', \App\Http\Middleware\PreventBackHistory::class])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('accounts', AccountController::class)->only(['index', 'store', 'update', 'destroy']);

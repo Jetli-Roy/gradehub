@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'ui_only' => env('GRADEHUB_UI_ONLY', true),
+    'ui_only' => false, // Authentication is always required for application routes.
     'university' => 'The Fisher Valley College Inc.',
     'menu' => [
         [
