@@ -12,13 +12,11 @@ class ChatController extends Controller
     {
     }
 
-    // GET /api/messages/{user} - conversation between the logged-in user and {user}
     public function index(Request $request, int $user)
     {
         return response()->json($this->messages->conversation($request->user()->id, $user));
     }
 
-    // POST /api/messages
     public function store(Request $request)
     {
         $data = $request->validate(['receiver_id' => 'required|exists:users,id', 'body' => 'required|string']);

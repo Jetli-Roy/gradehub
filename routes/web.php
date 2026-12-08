@@ -29,7 +29,7 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// UI-only phase: set GRADEHUB_UI_ONLY=false in .env to require login on every page.
+// UI lang to wala pang database mismo kaya possible magka error pa
 Route::middleware(config('gradehub.ui_only') ? [] : ['auth'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 

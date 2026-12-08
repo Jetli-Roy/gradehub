@@ -12,7 +12,6 @@ class GradeController extends Controller
     {
     }
 
-    // GET /api/my-grades - grades of the logged-in student
     public function index(Request $request)
     {
         return response()->json($this->grades->forUser($request->user()->id));
