@@ -29,8 +29,8 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// UI lang to wala pang database mismo kaya possible magka error pa
-Route::middleware(config('gradehub.ui_only') ? [] : ['auth'])->group(function () {
+// PreventBackHistory also stops browsers from restoring private pages after logout.
+Route::middleware(['auth', \App\Http\Middleware\PreventBackHistory::class])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('accounts', AccountController::class)->only(['index', 'store', 'update', 'destroy']);
