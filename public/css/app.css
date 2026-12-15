@@ -1994,3 +1994,27 @@ textarea:focus {
 @media (prefers-reduced-motion: reduce) {
     .auth-visual::before, .auth-panel-inner, .auth-visual-center { animation: none !important; }
 }
+
+/* ===== Account Management (accounts/index) ===== */
+.acc-user { display: inline-flex; align-items: center; gap: 10px; }
+.acc-av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--on); background: linear-gradient(135deg, var(--ac), #14b8a6); flex: none; }
+.acc-st { font-weight: 600; font-size: 13px; }
+.acc-act { text-align: right; }
+.acc-act form { display: inline; }
+.acc-empty { text-align: center; color: var(--mut); padding: 28px 10px; }
+.acc-link { align-self: center; color: var(--ac); text-decoration: none; padding: 0 4px; }
+.acc-pager { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 14px; }
+.acc-pager > span { display: inline-flex; gap: 8px; align-items: center; }
+.acc-pager button[disabled] { opacity: .5; cursor: not-allowed; }
+.acc-g { background: var(--ac2); color: var(--ac); text-decoration: none; display: inline-block; }
+.acc-page { display: inline; }
+.acc-dlg { width: min(520px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--bd); border-radius: var(--r, 16px); background: var(--sf); color: var(--tx); box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
+.acc-dlg::backdrop { background: rgba(8, 14, 24, .55); }
+.acc-form { display: grid; gap: 12px; padding: 22px; }
+.acc-form h3 { margin: 0; font-size: 18px; }
+.acc-form label { display: grid; gap: 5px; font-size: 12px; font-weight: 600; color: var(--mut); }
+.acc-form input, .acc-form select { width: 100%; }
+.acc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.acc-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.acc-err { margin: 0; padding: 10px 14px 10px 28px; border-radius: 10px; background: #dc262614; color: var(--bad); font-size: 13px; }
+@media (max-width: 600px) { .acc-row { grid-template-columns: 1fr; } }

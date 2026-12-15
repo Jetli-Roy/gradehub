@@ -34,6 +34,8 @@ Route::middleware(['auth', \App\Http\Middleware\PreventBackHistory::class])->gro
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('accounts', AccountController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::patch('/accounts/{id}/status', [AccountController::class, 'toggleStatus'])->name('accounts.status');
+    Route::patch('/accounts/{id}/password', [AccountController::class, 'resetPassword'])->name('accounts.password');
     Route::resource('roles', RoleController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('students', StudentController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('classes', ClassSectionController::class)->only(['index', 'store', 'update', 'destroy']);
